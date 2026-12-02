@@ -27,7 +27,7 @@
   progressbar=on,
   dateaddress=on,
   address={Hà Nội},
-  logolayout=2,
+  logolayout=1,
   logo2image=fami-shield.png,
   logo2vn={KHOA TOÁN - TIN},
   logo2en={Faculty of Mathematics and Informatics},
@@ -158,59 +158,59 @@
   \end{exampleblock}
 \end{frame}
 
-\subsection{Môi trường định nghĩa \& khối ghi chú}
-\begin{frame}{Môi trường định nghĩa và khối ghi chú}{Đồng bộ màu sắc nhận diện và chú thích tự động}
-  \begin{definition}[Phép toán hai ngôi]
+\subsection{Hộp định nghĩa \& thanh bên}
+\begin{frame}{Hộp định nghĩa dạng thẻ tab và hộp thanh bên}{Phong cách giáo trình toán học với định danh rõ ràng}
+  \begin{hustdef}[Phép toán hai ngôi]
     Cho tập $X \neq \varnothing$. Một \note{phép toán hai ngôi}{Một ánh xạ từ $X^2 \to X$ gán mỗi cặp phần tử $(x, y)$ thành một phần tử $x * y \in X$.} trên tập $X$, ký hiệu là $*$, là một quy tắc biến đổi mỗi cặp phần tử $(x, y) \in X^2$ thành phần tử $x * y \in X$. Nói cách khác, phép toán $*$ là một ánh xạ:
     \[
       (*) : X^2 \longrightarrow X, \quad (x, y) \longmapsto x * y
     \]
-  \end{definition}
+  \end{hustdef}
 
-  \begin{exampleblock}{Nhận xét quan trọng}
-    \warning Các môi trường khối và toán học chuẩn của Beamer (\texttt{block}, \texttt{definition}, \texttt{theorem}, \texttt{exampleblock}) được tinh chỉnh tự động theo bảng màu thương hiệu HUST, hỗ trợ đánh số và tham chiếu chéo thông minh qua \texttt{cleveref}.
-  \end{exampleblock}
+  \begin{sidebarbox}
+    \warning \textbf{Nhận xét quan trọng}: Hộp \texttt{husttabbox} và \texttt{hustdef} được thiết kế chính xác theo phong cách giáo trình toán học với thẻ tiêu đề gắn góc trên bên trái, viền đứng dày \texttt{3.5pt} và nền có sắc độ cùng tông màu.
+  \end{sidebarbox}
 \end{frame}
 
-\subsection{Môi trường toán học chuẩn Beamer}
-\begin{frame}{Môi trường toán học chuẩn Beamer}{Bộ môi trường định lý, bổ đề, ví dụ và chứng minh đồng bộ}
+\subsection{Hệ thống hộp toán học mở rộng}
+\begin{frame}{Hệ thống hộp toán học mở rộng}{Bộ hộp định lý, mệnh đề, bổ đề và chứng minh đồng bộ}
   \scriptsize
   \begin{columns}[T]
     \begin{column}{0.48\textwidth}
-      \begin{theorem}[Hội tụ nghiệm Pareto]
+      \begin{husttheorem}[Hội tụ nghiệm Pareto]
         Dãy lặp $\{x_k\}$ sinh bởi thuật toán MPG-E hội tụ yếu về nghiệm tối ưu $x^* \in C$.
-      \end{theorem}
+      \end{husttheorem}
       \vskip 2pt
-      \begin{exampleblock}{Tính đơn điệu}
+      \begin{hustprop}[Tính đơn điệu]
         Hàm khoảng cách $\|x_k - x^*\|$ giảm đơn điệu theo chỉ số bước lặp $k$.
-      \end{exampleblock}
+      \end{hustprop}
     \end{column}
 
     \begin{column}{0.48\textwidth}
-      \begin{lemma}[Bất đẳng thức chiếu]
+      \begin{hustlemma}[Bất đẳng thức chiếu]
         Với mọi $z \in \mathcal{X}$, ta có $\innerp{x - \mathrm{Proj}_{\mathcal{X}}(x)}{\mathrm{Proj}_{\mathcal{X}}(x) - z} \ge 0$.
-      \end{lemma}
+      \end{hustlemma}
       \vskip 2pt
-      \begin{proof}
+      \begin{hustproof}
         Áp dụng tính chất toán tử chiếu không giãn trên tập lồi đóng trong không gian Hilbert.
-      \end{proof}
+      \end{hustproof}
     \end{column}
   \end{columns}
 \end{frame}
 
 \subsection{Tùy biến danh sách (enumitem \& tasks)}
 \begin{frame}{Tùy biến danh sách với enumitem và tasks}{Đánh số dạng ô vuông nhận diện thương hiệu HUST}
-  \begin{definition}[Nghiệm Pareto]
+  \begin{hustdef}[Nghiệm Pareto]
     \begin{hustsqlist}
       \item $x^* \in C$ là \emph{nghiệm Pareto} nếu $\nexists x \in C$ sao cho $g_i(x) \le g_i(x^*)$ với mọi $i$ và $g_j(x) < g_j(x^*)$ tại ít nhất một chỉ số $j$. \label{def:pareto}
       \item $\bar{x} \in C$ là \emph{nghiệm Pareto yếu} nếu $\nexists x \in C$ sao cho $g_i(x) < g_i(\bar{x})$ với mọi $i$.
       \item Tập hợp tất cả các nghiệm Pareto được gọi là \emph{tập Pareto}. Ảnh của nó trong không gian mục tiêu được gọi là \emph{biên Pareto}.
     \end{hustsqlist}
-  \end{definition}
+  \end{hustdef}
   \vskip 2pt
   \textbf{Phân loại bài toán tối ưu với \texttt{tasks}} (gọi tùy biến với badge ô vuông chữ cái):
   \begin{tasks}[label=\hustitemsq{\alph*}, label-width=18pt, item-indent=22pt, label-format={\bfseries\color{white}}](2)
-    \task Bài toán lồi đa mục tiêu nhiều biến
+    \task Bài toán lồi đa mục tiêu
     \task Bài toán không lồi với gradient
     \task Điều kiện tối ưu Karush-Kuhn-Tucker
     \task Thuật toán chiếu điểm gần kề
@@ -417,11 +417,11 @@ double clip_box(double x, double r) {
   \small
   \begin{columns}[T]
     \begin{column}{0.48\textwidth}
-      \textbf{Màu nền gợi ý}:
+      \textbf{Màu nền hộp/thẻ gợi ý}:
       \begin{itemize}\setlength{\itemsep}{1pt}
-        \item \colorbox{hustmain!8}{\texttt{hustmain!8}}: Nền khối tiêu chuẩn (\texttt{block}).
-        \item \colorbox{hustalert!10}{\texttt{hustalert!10}}: Nền khối cảnh báo (\texttt{alertblock}).
-        \item \colorbox{hustexample!12}{\texttt{hustexample!12}}: Nền khối ví dụ (\texttt{exampleblock}).
+        \item \colorbox{lght}{\texttt{lght}}: Nền xanh phấn dịu mắt (\texttt{\#F2F6FA}).
+        \item \colorbox{bleu!10!white}{\texttt{bleu!10}}: Sắc độ xanh lam nhạt trang nhã.
+        \item \colorbox{hustmain!8}{\texttt{hustmain!8}}: Nền bảng biểu và hộp ghi chú.
       \end{itemize}
       \vskip 0.3em
       \textbf{Khuyến nghị phông chữ}:

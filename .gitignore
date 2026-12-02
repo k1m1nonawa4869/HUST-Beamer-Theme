@@ -39,3 +39,6 @@ Thumbs.db
 *.swp
 *~
 
+# Private local archives and extracted reference notes
+others/
+references/*.txt

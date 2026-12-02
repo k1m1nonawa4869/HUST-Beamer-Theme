@@ -1,25 +1,6 @@
-# HUST Beamer Theme (Đại học Bách khoa Hà Nội)
+# HUST Beamer Theme (Đại Học Bách Khoa Hà Nội)
 
-Bộ giao diện trình chiếu **LaTeX Beamer** chuẩn hóa theo **Sổ tay nhận diện thương hiệu Đại học Bách khoa Hà Nội** và bộ mẫu bài giảng điện tử PowerPoint 2026 chính thức.
-
-> [!NOTE]
-> Dự án mẫu trình chiếu này được thiết kế và chuẩn hóa với sự đồng hành và hỗ trợ của **AI Agent** (Google DeepMind / Antigravity pair programming).
-
----
-
-## 📌 Tài Nguyên Gốc & Bản Trình Chiếu Mẫu
-
-- **Tài liệu quy chuẩn thương hiệu**:
-  - 📖 [Sổ tay hướng dẫn nhận diện thương hiệu ĐHBK Hà Nội](references/so_tay_huong_dan_nhan_dien_thuong_hieu_dhbk_ha_noi_pdf.pdf)
-- **Bộ mẫu bài giảng PowerPoint 2026 chính thức**:
-  - 🔷 [HUST Blue PPT Template (Tỉ lệ 16:9)](references/%5BHUST%5D%20-%20BLUE%20PPT%20TEMPLATE%202026%20-%2016x9.pptx)
-  - 🔷 [HUST Blue PPT Template (Tỉ lệ 4:3)](references/%5BHUST%5D%20-%20BLUE%20PPT%20TEMPLATE%202026%20-%204x3.pptx)
-  - 🔴 [HUST Red PPT Template (Tỉ lệ 16:9)](references/%5BHUST%5D%20-%20RED%20PPT%20TEMPLATE%202026%20-%2016x9.pptx)
-  - 🔴 [HUST Red PPT Template (Tỉ lệ 4:3)](references/%5BHUST%5D%20-%20RED%20PPT%20TEMPLATE%202026%20-%204x3.pptx)
-- **Bản xem trước sản phẩm (PDF Previews)**:
-  - 📊 [test_deck.pdf](test_deck.pdf): Bản trình chiếu hoàn chỉnh 16:9 tông màu Xanh lam (*Blue theme*, tiếng Việt `lang=vi`, logo Khoa Toán - Tin FaMI, thanh mảnh, thanh tiến trình, thuật toán đa ngôn ngữ).
-  - 📊 [test_variants.pdf](test_variants.pdf): Bản trình chiếu hoàn chỉnh 4:3 tông màu Đỏ (*Red theme*, tiếng Anh `lang=en`, Viện CNTT&TT, số trang trên thanh tiêu đề, họa tiết chéo `framebg=on`, chân trang đa trích dẫn 2 cột).
-
+Bộ giao diện trình chiếu **LaTeX Beamer** chuẩn hóa theo **Sổ tay nhận diện thương hiệu Đại học Bách khoa Hà Nội** và bộ mẫu bài giảng điện tử PowerPoint 2026 chính thức
 ---
 
 ## 1. Tính Năng Nổi Bật
@@ -40,24 +21,21 @@ Bộ giao diện trình chiếu **LaTeX Beamer** chuẩn hóa theo **Sổ tay nh
 
 ## 2. Cấu Trúc Gói Theme
 
-Thư mục `HUST-Beamer-Theme/` được module hóa chuyên nghiệp theo chuẩn Beamer:
+Thư mục `hust-beamer/` được module hóa chuyên nghiệp theo chuẩn Beamer:
 
 ```text
-HUST-Beamer-Theme/
+hust-beamer/
 ├── beamerthemeHUST.sty        # Gói theme chính (điều phối tất cả các subtheme)
 ├── hust-core.sty              # Lõi: Tùy chọn pgfkeys, màu thương hiệu, tỉ lệ & tọa độ vector
 ├── beamercolorthemeHUST.sty   # Subtheme màu sắc (structure, frametitle, blocks, footer...)
 ├── beamerfontthemeHUST.sty    # Subtheme phông chữ (Lato, Times, Arial, Adventor...)
 ├── beamerinnerthemeHUST.sty   # Subtheme thành phần bên trong (title page, panel, blocks, lists)
 ├── beamerouterthemeHUST.sty   # Subtheme khung ngoài (headline, frametitle, footer, dark frames)
-├── hust-setup.tex             # Cấu hình mở rộng học thuật: bảng biểu, gói toán, mã code, danh sách
+├── hust-setup.tex             # Cấu hình mở rộng học thuật: bảng biểu, gói toán, mã code, danh sách, tcolorbox
 ├── assets/                    # Thư mục tài nguyên đồ họa tối ưu (lossless RGB PNG cho ảnh nền)
-├── references/                # Sổ tay nhận diện thương hiệu & 4 file mẫu PowerPoint chính thức 2026
 ├── .latexmkrc                 # Cấu hình biên dịch tự động LuaLaTeX + Biber (latexmk)
-├── test_deck.tex              # File mẫu trình chiếu 16:9 Blue tiếng Việt (lang=vi, font=lato, logo FaMI)
-├── test_deck.pdf              # Bản kết xuất PDF mẫu 16:9 Blue (tiếng Việt)
-├── test_variants.tex          # File mẫu trình chiếu 4:3 Red tiếng Anh (lang=en, font=cm, logo ĐHBK)
-├── test_variants.pdf          # Bản kết xuất PDF mẫu 4:3 Red (tiếng Anh)
+├── test_deck.tex              # File mẫu trình chiếu 16:9 Blue tiếng Việt (lang=vi, font=lato, progressbar=on, logo FaMI)
+├── test_variants.tex          # File mẫu trình chiếu 4:3 Red tiếng Anh (lang=en, font=cm, progressbar=on, headerright=pagenumber)
 ├── refs.bib                   # File cơ sở dữ liệu thư mục trích dẫn (Biber / BibLaTeX)
 └── README.md                  # Tài liệu hướng dẫn sử dụng chi tiết
 ```
@@ -75,7 +53,7 @@ Theme khuyến nghị sử dụng **LuaLaTeX** (trình biên dịch hiện đạ
 3. Chọn thẻ **Build** (Biên dịch) ở cột bên trái:
    - Tại mục **Default Compiler** (Trình biên dịch mặc định), chọn **LuaLaTeX** (hoặc **XeLaTeX**).
    - Tại mục **Default Bibliography** (Trình xử lý tài liệu tham khảo), chọn **Biber**.
-4. **Không cần Python / `-shell-escape` theo mặc định**: Gói `minted` hiện ở chế độ **chọn thêm (`off` mặc định)**, nên các bài trình chiếu thông thường (kể cả `listings`, `algorithm2e`, `tikz`) biên dịch trực tiếp bằng LuaLaTeX thuần hoặc `latexmk test_deck.tex` mà không cần Python. Nếu cần dùng `minted`, cài **Python** (`pip install pygments latexminted`), bật `\def\hustmintedmode{auto}` trước `\input{hust-setup}` và chạy lượt đầu với `-shell-escape` (các lượt sau tự động chuyển sang `frozencache` không cần `-shell-escape` hay Python!).
+4. **Không cần Python / `-shell-escape` theo mặc định**: Gói `minted` hiện ở chế độ **chọn thêm (`off` mặc định)**, nên các bài trình chiếu thông thường biên dịch trực tiếp bằng LuaLaTeX thuần hoặc `latexmk test_deck.tex`. Nếu cần dùng `minted`, cài **Python** (`pip install pygments latexminted`), bật `\def\hustmintedmode{auto}` trước `\input{hust-setup}` và chạy lượt đầu với `-shell-escape` (các lượt sau tự động chuyển sang `frozencache`).
 5. Nhấn **OK** để lưu lại. Khi mở file `.tex`, nhấn **F5** (Build & View) để biên dịch toàn bộ quy trình `LuaLaTeX -> Biber -> LuaLaTeX`.
 
 ---
@@ -147,9 +125,9 @@ Tạo một file trình chiếu mới (ví dụ `presentation.tex`):
   \begin{itemize}
     \item Ý chính thứ nhất có trích dẫn\cite{bellocruz2025} và \note{ghi chú}{Giải thích ngắn gọn ở chân trang}.
   \end{itemize}
-  \begin{definition}[Khái niệm cơ bản]
-    Nội dung định nghĩa toán học trong môi trường chuẩn Beamer.
-  \end{definition}
+  \begin{hustdef}{Khái niệm cơ bản}{}
+    Nội dung định nghĩa toán học trong hộp thẻ tab HUST.
+  \end{hustdef}
 \end{frame}
 
 %% 4. Phần không hiển thị slide chuyển mục (tùy chọn)
@@ -200,7 +178,7 @@ Tạo một file trình chiếu mới (ví dụ `presentation.tex`):
 | `logo2layout` | `1`, `2` | `1` | Bố cục logo đơn vị thứ 2 trên trang bìa (chọn tùy chọn 1 dòng hoặc 2 dòng):<br>• `1`: Bố cục **1 dòng** (1 dòng tiếng Việt + 1 dòng tiếng Anh).<br>• `2`: Bố cục **2 dòng** (2 dòng tiếng Việt + 2 dòng tiếng Anh). |
 | `sectionpage` | `panel`, `none` | `none` | Tự động chèn trang chuyển mục (*section transition*) chia đôi với chữ HUST bên trái khi gặp lệnh `\section`. |
 | `sectionpanel` | `on`, `off`, `true`, `false` | `on` | Bật/tắt mặc định việc hiển thị slide chuyển mục khi `sectionpage=panel`. Có thể ghi đè trên từng mục bằng `\hustsection[panel=true\|false]` hoặc `\hustsection[panel=false, alias=Tên ngắn]{Tiêu đề dài}`. |
-| `lang` | `vi`, `en` | `vi` | Chuyển đổi ngôn ngữ tự động cho toàn bộ theme (`vi`: tiếng Việt — mặc định; `en`: tiếng Anh cho *Outline*, *References*, ngày tháng `\today`/`\hustdate`, `Hanoi`, tiêu đề khối định lý Beamer và `cleveref`). |
+| `lang` | `vi`, `en` | `vi` | Chuyển đổi ngôn ngữ tự động cho toàn bộ theme (`vi`: tiếng Việt — mặc định; `en`: tiếng Anh cho *Outline*, *References*, ngày tháng `\today`/`\hustdate`, `Hanoi`, bộ hộp `hustdef`–`hustproof` và `cleveref`). |
 | `fast` | `off`, `on` | `off` | Chế độ biên dịch nháp siêu tốc: bỏ qua các lớp nền bitmap/opacity nặng khi chỉnh sửa nội dung. |
 | `panelsocial` | `on`, `off`, `true`, `false` | `on` | Bật/tắt dải thông tin liên kết mạng xã hội (`hust.edu.vn`, `fb.com/dhbkhn`) ở góc trái dưới của trang chuyển mục (`panel`). |
 | `wordmark` | `on`, `off`, `true`, `false`, `none` | `on` | Bật/tắt hiển thị cụm chữ `HUST` trung tâm trên slide chào mừng (`hustwelcomeframe`). |
@@ -543,7 +521,7 @@ Khi bật `progressbar=on` trong `\usetheme` hoặc `\hustsetup{progressbar=on}`
     ```
     - **Mặc định**: Nếu không truyền `[...]` (ví dụ `\section{Nội dung chính}`), thanh tiến trình sẽ in toàn bộ tên section đầy đủ.
     - **Khi truyền `[...]`**: Tên alias trong `[...]` sẽ được in trên thanh tiến trình, trong khi trang chuyển mục (`section panel`) và mục lục (`\tableofcontents`) vẫn hiển thị đầy đủ tên dài nguyên bản.
-- **Hỗ trợ cú pháp `\hustsection[...]` viết liền hoặc viết tách**: Có thể viết tách trước `\section{...}` hoặc gộp trực tiếp `\hustsection[panel=false, alias=Tùy biến]{Tùy biến \& linh hoạt}` (khuyến nghị). Theme cũng cung cấp lệnh `\speakernote{...}` (bên cạnh `\note{từ khóa}{mô tả}` chân trang) để viết ghi chú diễn giả Beamer nguyên bản.
+- **Hỗ trợ cú pháp `\hustsection[...]` viết liền hoặc viết tách**: Có thể viết tách trước `\section{...}` hoặc gộp trực tiếp `\hustsection[panel=false, alias=Tùy biến]{Tùy biến \& linh hoạt}`. Theme cũng cung cấp lệnh `\speakernote{...}` (bên cạnh `\note{từ khóa}{mô tả}` chân trang) để viết ghi chú diễn giả Beamer nguyên bản.
 - **Tự động cắt ngắn bằng dấu ba chấm (`...`) theo độ rộng ô (Width-based Auto-truncation)**:
   - Nếu tên section hoặc alias dài hơn chiều rộng của ô chữ nhật trừ đi khoảng đệm an toàn hai bên (`\hust@sec@w - 4.5pt`), theme tự động đo đạc độ rộng phông chữ thực tế và cắt ngắn bằng dấu ba chấm `...` (ví dụ: `Trích dẫn tài liệu tham khảo khoa học...`).
   - Bảo đảm chữ trong ô thanh tiến trình **luôn nằm trên đúng 1 dòng duy nhất**, tuyệt đối không bị ngắt dòng làm tràn chiều cao thanh tiến trình hay đè lên các vạch tiến trình subsection bên dưới.
@@ -579,7 +557,6 @@ Khi bật `progressbar=on` trong `\usetheme` hoặc `\hustsetup{progressbar=on}`
 - **Tự động cắt ngắn tiêu đề slide (`.title bar`) bằng dấu ba chấm (`...`) khi vượt quá khung viền**:
   - Khi tiêu đề slide (`\insertframetitle`) quá dài so với chiều rộng khả dụng của dải màu tiêu đề (`\hust@title@avail@w`, đã trừ khoảng đệm lề trái và hộp số trang/logo góc phải nếu có), theme sẽ tự động đo lường kích thước phông thực tế và cắt ngắn bằng dấu `...` (ví dụ: `Biểu diễn giải thuật tối ưu hóa đa mục tiêu với algorithm2e, listings và minted trong...`).
   - Giúp dải tiêu đề luôn duy trì bố cục chuẩn 1 dòng, không bị tràn ra ngoài khung chữ nhật hay va chạm với logo/số trang ở góc phải.
-
 - **In đậm đồng bộ (Bold Typography)**: Cả `frametitle` và `framesubtitle` đều được thiết lập in đậm (`\bfseries`) bằng phông tiêu đề đồng bộ, giúp nâng cao độ sắc nét và khả năng nhận diện khi trình chiếu từ xa.
 - **Tự động co hẹp khoảng cách từ (Word-spacing Optimization)**: Phụ đề `framesubtitle` được tinh chỉnh khoảng cách từ tự động (`\spaceskip=0.8\fontdimen2\font`), khắc phục hoàn toàn hiện tượng giãn từ quá rộng của một số phông chữ không chân.
 - **Tùy chọn thanh nhấn dày (`bar=thick`)**:
@@ -591,29 +568,44 @@ Khi bật `progressbar=on` trong `\usetheme` hoặc `\hustsetup{progressbar=on}`
   - **Khoảng cách đệm đối xứng hoàn hảo (Symmetric Vertical Padding)**: Khắc phục hoàn toàn hiện tượng chữ in hoa hoặc có dấu tiếng Việt (ví dụ: `Bảng dữ liệu...`, `Biểu diễn giải thuật...`) bị dính sát mép trên hoặc tràn sát vạch kẻ dưới. Theme áp dụng chiều cao dải chuyên dụng `bandThinB` (`10.80%` chiều cao khung hình trên `16:9`, `11.00%` trên `4:3`), kết hợp neo đỉnh `anchor=north west` tại tọa độ chuẩn `yshift=-\dimexpr\hust@cur@progh + 3.8pt\relax`. Kết quả đo lường pixel cho thấy khoảng cách từ đỉnh chữ đến thanh tiến trình và từ chân chữ đến vạch kẻ dưới đều đạt chính xác **6px đối xứng**, mang lại vẻ đẹp cân đối và đồng nhất trên mọi slide và tỉ lệ màn hình.
 - **Căn giữa dải màu khi không có phụ đề**: Khi `framesubtitle` không có hoặc được thiết lập là `Hidden` / `hidden` / `none` (chẳng hạn ở slide mục lục *Nội dung chính* và *Tài liệu tham khảo*), tiêu đề chính `frametitle` được căn giữa tuyệt đối theo chiều đứng của dải màu header band.
 
-### 6.13. Hệ Thống Khối Nội Dung & Môi Trường Toán Học Chuẩn Beamer
+### 6.13. Hệ Thống Khung Toán Học Toàn Diện & Hộp Định Nghĩa Dạng Thẻ Tab (`husttabbox`)
 
-Theme HUST tích hợp và tùy biến toàn diện hệ thống khối nội dung (`blocks`) cùng các môi trường toán học chuẩn của Beamer, tự động đồng bộ theo hệ màu nhận diện thương hiệu:
+Mẫu hộp tùy biến cao cấp được kế thừa từ giáo trình giải tích và toán cao cấp (kết hợp `tcolorbox` với cơ chế `enhanced jigsaw`, `opacityback=0.85` và đồng bộ màu nền mờ `colback=#1!5!white` chuẩn xác theo màu thẻ tiêu đề):
 
-1. **Các khối nội dung chuẩn Beamer (`blocks`)**:
-   - `\begin{block}{Tiêu đề}`: Khối nội dung tiêu chuẩn mang màu chủ đạo `hustmain` (Xanh lam đậm trên bản Blue, Đỏ cờ trên bản Red). Nền thân hộp có sắc độ nhạt đồng bộ `hustmain!7`.
-   - `\begin{alertblock}{Cảnh báo / Điểm then chốt}`: Khối cảnh báo hoặc nhấn mạnh đặc biệt với dải màu đỏ/xanh hoán đổi `hustalert` (Đỏ trên Blue, Xanh trên Red) và nền nhạt `hustalert!8`.
-   - `\begin{exampleblock}{Ví dụ minh họa}`: Khối ví dụ, mã nguồn hoặc kết quả thực nghiệm với màu cam nhận diện `HUSTOrange` / `hustexample` (nền `hustexample!8`).
+1. **Bộ môi trường toán học hàn lâm đầy đủ (Academic Math Theorem Suite)**:
+   - Toàn bộ các định nghĩa, định lý, bổ đề, mệnh đề từ báo cáo toán học được đóng gói đồng bộ, hỗ trợ tiêu đề tùy chọn và gán nhãn:
+   
+   | Môi trường | Bí danh (Alias) | Tên tiếng Việt | Tông màu thẻ tiêu đề & Viền | Ý nghĩa & Phân loại |
+   | :--- | :--- | :--- | :--- | :--- |
+   | `hustdef` | `\mydef` | **Định nghĩa** | `hustmain` (Xanh trên Blue, Đỏ trên Red) | Theo màu chủ đạo của slide theme |
+   | `husttheorem` | `\mytheorem` | **Định lý** | `hustalert` (Đỏ trên Blue, Xanh trên Red) | Hoán đổi màu nhấn nổi bật |
+   | `hustprop` | `\myprop` | **Mệnh đề** | `teal!80!black` (Xanh mòng két) | Khẳng định toán học trung gian |
+   | `hustlemma` | `\mylemma` | **Bổ đề** | `green!50!black` (Xanh lục đậm) | Bổ đề kỹ thuật phụ trợ |
+   | `hustcorollary` | `\mycorollary` | **Hệ quả** | `purple!75!black` (Tím hoàng gia) | Hệ quả suy biến trực tiếp |
+   | `hustalgo` | `\myalgo` | **Thuật toán** | `HUSTOrange` (Cam thương hiệu) | Mô tả thuật toán tối ưu |
+   | `hustremark` | `\myremark` | **Nhận xét** | `HUSTGray!80!black` (Xám ghi đậm) | Ghi chú & lưu ý học thuật |
+   | `hustexample` | `\myexample` | **Ví dụ** | `HUSTYellow!90!black` (Vàng hổ phách) | Ví dụ minh họa tính toán |
+   | `hustproof` | `\myproof` | **Chứng minh** | Không viền, kết thúc bằng $\blacksquare$ | Chứng minh toán học kèm QED |
 
-2. **Môi trường toán học chuẩn hóa tiếng Việt (`theorems`)**:
-   - Được thiết lập đánh số tự động (`\setbeamertemplate{theorems}[numbered]`) và Việt hóa hoàn toàn qua gói `translator`:
-     - `\begin{definition}[Tên khái niệm]`: Khối định nghĩa với tiêu đề **Định nghĩa <số> (<tên>)** trong màu `hustmain`.
-     - `\begin{theorem}[Tên định lý]`: Khối định lý với tiêu đề **Định lý <số> (<tên>)** nổi bật.
-     - `\begin{lemma}[Tên bổ đề]`: Khối bổ đề với tiêu đề **Bổ đề <số> (<tên>)**.
-     - `\begin{corollary}[Tên hệ quả]`: Khối hệ quả với tiêu đề **Hệ quả <số> (<tên>)**.
-     - `\begin{example}[Tên ví dụ]`: Khối ví dụ với tiêu đề **Ví dụ <số> (<tên>)** trong tông màu cam `hustexample`.
-     - `\begin{proof}`: Môi trường chứng minh với tiêu đề **Chứng minh.** và tự động đặt ký hiệu kết thúc $\square$ ở cuối dòng.
+2. **Cơ chế hoán đổi màu nhận diện (`hustmain` & `hustalert`) & Khóa cứng màu logo FaMI**:
+   - **Phiên bản Xanh (`test_deck.tex`)**: `hustmain` là Xanh lam (`HUSTNavy`), `hustalert` là Đỏ cờ (`HUSTCrimson`). Do đó, `hustdef` mang màu Xanh và `husttheorem` mang màu Đỏ.
+   - **Phiên bản Đỏ (`test_variants.tex`)**: `hustmain` là Đỏ cờ (`HUSTRed`), `hustalert` là Xanh lam (`HUSTNavy`). Do đó, `hustdef` tự động mang màu Đỏ và `husttheorem` tự động mang màu Xanh lam.
+   - **Màu nền ruột hộp (`colback`)**: Đồng bộ 100% với màu viền thông qua khóa `hustcolor=#1` thiết lập `colback=#1!5!white`. Trên bản Đỏ, hộp đỏ sẽ có nền ửng đỏ nhạt (`hustred!5!white`), khắc phục triệt để hiện tượng ruột hộp bị xanh lơ trên nền đỏ.
+   - **Quy chuẩn bất biến logo Khoa Toán - Tin (FaMI)**: Logo huy hiệu khiên tròn FaMI được **khóa cứng tuyệt đối** ở màu nhận diện chính thức **`famiblue`** (`#0062A5`). Tuyệt đối không tự ý chuyển logo sang màu vàng hay màu khác trên bất kỳ biến thể slide nào.
 
-3. **Tham chiếu chéo tự động với `cleveref`**:
-   - Tích hợp liền mạch với `cleveref`: khi gán nhãn `\label{thm:pareto}` và gọi `\cref{thm:pareto}`, hệ thống tự động sinh tiền tố tiếng Việt chuẩn xác kèm liên kết màu thương hiệu (`định lý 1`, `định nghĩa 2`, `bổ đề 3`, `ví dụ 1`).
+3. **Hộp định nghĩa dạng thẻ tab (`husttabbox`) & Tự động bẻ dòng trong cột hẹp**:
+   - Thẻ tiêu đề hình chữ nhật gắn tại góc trên bên trái, **căn chuẩn thẳng mép ngoài** với vạch đứng bên trái (`attach boxed title to top left={xshift=0pt, yshift=0pt}`), loại bỏ hoàn toàn độ lệch mép.
+   - **Tự động bẻ dòng thông minh khi ở trong cột hẹp (`varwidth boxed title*=\linewidth`)**: Sử dụng thư viện `varwidth` cho phép tiêu đề tự động co giãn theo nội dung ngắn nhưng **không bao giờ vượt quá độ rộng của khối hộp bên dưới** (`\linewidth`). Khi đặt hộp thẻ tab trong môi trường chia 2 cột hẹp (ví dụ `\begin{column}{0.48\textwidth}`), các tiêu đề dài như `Mệnh đề (Tính lồi của hàm mục tiêu)` sẽ **tự động bẻ xuống dòng mới** một cách gọn gàng, không bị tràn viền hoặc đè lên cột bên cạnh.
+   - Khoảng cách đệm trên/dưới được tối ưu gọn gàng (`top=5pt, bottom=4pt`).
+   - Thân hộp có vạch đứng bên trái dày **`3.5pt`** cùng màu với thẻ tiêu đề, nền siêu nhẹ mờ, không có đường viền ở 3 cạnh còn lại (trên, phải, dưới).
 
-4. **Quy chuẩn bất biến logo Khoa Toán - Tin (FaMI)**:
-   - Logo huy hiệu khiên tròn FaMI được **khóa cứng tuyệt đối** ở màu nhận diện chính thức **`famiblue`** (`#0062A5`). Tuyệt đối không tự ý chuyển logo sang màu vàng hay màu khác trên bất kỳ biến thể slide nào.
+4. **Hộp thanh bên nhấn mạnh (`sidebarbox`)**:
+   - Khung viền đứng bên trái dày `3.5pt`, nền `colback=hustmain!5!white`, tích hợp biểu tượng cảnh báo tam giác vector `\warning`:
+   ```latex
+   \begin{sidebarbox}
+     \warning \textbf{Nhận xét quan trọng}: Nội dung chú ý cần nhấn mạnh...
+   \end{sidebarbox}
+   ```
 
 ### 6.14. Tùy Biến Danh Sách Với `enumitem` & `tasks`
 
@@ -738,9 +730,9 @@ Theme cung cấp giải pháp chú thích và tham chiếu chéo toàn diện, �
      - Tô màu cú pháp Python/C++/MATLAB với số dòng nằm gọn **bên trong** khung viền (`xleftmargin=1.6em, framexleftmargin=1.4em`).
      - **Nền mờ biến đổi theo theme (`hustcodebg = hustmain!5!white`)**: Trên bản Xanh sử dụng nền xanh phấn nhạt, trên bản Đỏ tự động chuyển sang nền ửng hồng phấn nhạt.
    - **Với `minted` (tô màu cú pháp nâng cao qua Pygments, chế độ chọn thêm)**:
-     - Thiết kế đường kẻ ngang gọn gàng `frame=lines`, viền `hustmain!40`, giữ số thứ tự dòng nằm trọn bên trong khung.
+     - Tự động bọc trong hộp `hustmintedbox` đồng bộ màu nền `hustmain!5!white`, viền `hustmain!30` và giữ số thứ tự dòng nằm trọn bên trong khung viền.
      - Hỗ trợ gán nhãn và tham chiếu chéo qua `\hustcaption[Listing][...]{...}\label{lst:cpp}` và `\cref{lst:cpp}`.
-     - **Chế độ kích hoạt linh hoạt (`\hustmintedmode`)**: Mặc định `off` (không nạp `minted`, không cần Python hay `-shell-escape`). Khai báo `\def\hustmintedmode{auto}` (hoặc `\def\hustuseminted{}`) trước `\input{hust-setup}` để tự động cache `_minted/` ở lượt đầu (`-shell-escape`) và tự chuyển sang `[frozencache]` ở mọi lượt sau theo từng `\jobname` (biên dịch không cần `-shell-escape`), hoặc dùng `frozen` / `live` trực tiếp. Có thể tắt thêm các gói phụ trợ qua `\def\hustnomathextra{}` và `\def\hustnocode{}`.
+     - **Chế độ kích hoạt linh hoạt (`\hustmintedmode`)**: Mặc định `off` (không nạp `minted`, không cần Python hay `-shell-escape`). Khai báo `\def\hustmintedmode{auto}` (hoặc `\def\hustuseminted{}`) trước `\input{hust-setup}` để tự động cache `_minted/` ở lượt đầu (`-shell-escape`) và tự chuyển sang `[frozencache]` ở mọi lượt sau theo từng `\jobname`, hoặc dùng `frozen` / `live` trực tiếp. Có thể tắt thêm các gói phụ trợ qua `\def\hustnomathextra{}` và `\def\hustnocode{}`.
 
 ### 6.18. Module Cấu Hình Mở Rộng `hust-setup.tex`
 
@@ -817,7 +809,7 @@ Bảng tổng hợp toàn bộ các môi trường khung hình và lệnh chuyê
 
 ### 6.22. Hệ Màu Quy Chuẩn & Định Danh Màu Sẵn Có (Color Definitions)
 
-Theme nạp sẵn toàn bộ các hằng số màu thương hiệu vào không gian tên LaTeX/xcolor, cho phép sử dụng trực tiếp trong tài liệu với các lệnh `\textcolor{<màu>}{...}`, `\colorbox{<màu>}{...}`, `\rowcolor{<màu>}` hoặc trong tùy chọn TikZ/Beamer blocks:
+Theme nạp sẵn toàn bộ các hằng số màu thương hiệu vào không gian tên LaTeX/xcolor, cho phép sử dụng trực tiếp trong tài liệu với các lệnh `\textcolor{<màu>}{...}`, `\colorbox{<màu>}{...}`, `\rowcolor{<màu>}` hoặc trong tùy chọn TikZ/tcolorbox:
 
 | Tên Màu Trực Tiếp | Mã Hex | Sắc Thái Nhận Diện Thương Hiệu HUST |
 | :--- | :--- | :--- |
@@ -831,11 +823,13 @@ Theme nạp sẵn toàn bộ các hằng số màu thương hiệu vào không g
 | `HUSTPink` | `#C02035` | Đỏ hồng nhận diện thứ cấp (`RGB(192,32,53)`) |
 | `HUSTGrey` / `HUSTGray` | `#A6A6A6` | Xám phân cách và đường viền phụ |
 | `famiblue` | `#0062A5` | Xanh lam chuẩn huy hiệu Khoa Toán - Tin (FaMI) |
+| `bleu` | `#003366` | Tên viết tắt tiện lợi cho Xanh HUST |
+| `lght` | `#F2F6FA` | Nền xanh phấn siêu nhạt (`bleu!6`), lý tưởng làm nền bảng biểu |
 
 **Gợi ý sử dụng màu tương đối (Relative Tints)**:
-- Nền bảng biểu xen kẽ: `\rowcolor{hustmain!6}` hoặc `\rowcolor{hustmain!8}`.
+- Nền bảng biểu xen kẽ: `\rowcolor{lght}` hoặc `\rowcolor{hustmain!8}`.
 - Viền nhấn khối thông tin: `draw=hustmain!80` hoặc `draw=hustalert!70`.
-- Khối cảnh báo hoặc ví dụ: `hustalert!8` (Đỏ nhạt) và `hustexample!8` (Cam nhạt).
+- Khung ghi chú dịu mắt: `colback=lght, colframe=bleu!50`.
 
 ### 6.23. Gợi Ý Lựa Chọn Tỉ Lệ Khung Hình & Phông Chữ (Aspect Ratios & Fonts)
 
