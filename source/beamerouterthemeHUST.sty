@@ -251,15 +251,17 @@
   \sbox\hust@hdr@rightbox{}%
   \ifx\hust@headerright\hust@hdr@pagenumber
     \ifx\hust@numbering\hust@num@none\else
-      \sbox\hust@hdr@rightbox{%
-        {\usebeamerfont{frametitle}\color{hustsubyellow}\strut%
-          \ifx\hust@numbering\hust@num@fraction
-            \insertframenumber/\inserttotalframenumber
-          \else
-            \insertframenumber
-          \fi
-        \strut}%
-      }%
+      \ifbeamer@noframenumbering\else
+        \sbox\hust@hdr@rightbox{%
+          {\usebeamerfont{frametitle}\color{hustsubyellow}\strut%
+            \ifx\hust@numbering\hust@num@fraction
+              \insertframenumber/\inserttotalframenumber
+            \else
+              \insertframenumber
+            \fi
+          \strut}%
+        }%
+      \fi
     \fi
   \else\ifx\hust@headerright\hust@hdr@logo
     \ifx\hust@headerlogo\@empty\else
@@ -459,6 +461,9 @@
       \ifhust@footermeta
         \def\hust@show@footnum{1}%
         \ifx\hust@numbering\hust@num@none
+          \def\hust@show@footnum{0}%
+        \fi
+        \ifbeamer@noframenumbering
           \def\hust@show@footnum{0}%
         \fi
         \ifx\hust@headerright\hust@hdr@pagenumber

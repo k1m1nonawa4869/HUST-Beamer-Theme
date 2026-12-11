@@ -502,6 +502,16 @@ Mục lục toàn cục được thiết kế hiện đại theo chuẩn nhận 
     \tableofcontents[split=3,hideallsubsections]
   \end{frame}
   ```
+- **Mục lục nhắc lại tự động ở đầu mỗi Section (`\AtBeginSection` hook, minh họa trong `test_variants.tex`)**:
+  - Ngoài cách dùng trang chuyển mục chuyên biệt `sectionpage=panel` / `\hustPanelFrame` (minh họa trong `test_deck.tex`), bạn có thể đặt `sectionpage=none` và dùng hook `\AtBeginSection[]` của LaTeX/Beamer để hiện slide Mục lục tự động làm nổi bật section hiện tại kèm các mục con:
+    ```latex
+    \AtBeginSection[]{%
+      \begin{frame}[t,noprogressbar,noframenumbering]{\husttoctitle}{\husttocsubtitle}
+        \tableofcontents[split=3,currentsection,subsectionstyle=show/show/hide]
+      \end{frame}%
+    }
+    ```
+  - Tùy chọn `[noframenumbering]` giúp đóng băng bộ đếm trang (không tính vào tổng số slide `N`) **và** theme sẽ tự động ẩn luôn số trang hiển thị ở cả thanh tiêu đề (`headerright=pagenumber`) lẫn chân trang trên các slide này.
 
 ### 6.10. Trang Chuyển Mục (Section Panel) & Màu Sắc Phụ Đề
 

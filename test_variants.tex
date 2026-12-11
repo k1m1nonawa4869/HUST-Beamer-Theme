@@ -28,7 +28,7 @@
   footerlogo=hust,
   bar=thin,
   titlepage=light,
-  sectionpage=panel,
+  sectionpage=none,
   numbering=fraction,
   progressbar=on,
   lang=en,
@@ -54,6 +54,13 @@
 \author[Nguyễn Văn A]{Nguyễn Văn A - 20231234 \\ Advisor: Assoc. Prof. Lê Văn Thu C}
 \institute{School of Information and Communication Technology,\\Hanoi University of Science and Technology}
 \date{\hustdate{8}{7}{2025}}
+
+%% Repeating Section Outline hook (frozen & unnumbered, alternative to sectionpage=panel)
+\AtBeginSection[]{%
+  \begin{frame}[t,noprogressbar,noframenumbering]{\husttoctitle}{\husttocsubtitle}
+    \tableofcontents[split=3,currentsection,subsectionstyle=show/show/hide]
+  \end{frame}%
+}
 
 \begin{document}
 
@@ -373,7 +380,7 @@ double clip(double x, double r) {
 \end{frame}
 
 %% ------------------------------------------------------------- Section 4 (Inline \hustsection showcase)
-\hustsection[panel=false, alias=Options]{Customization \& Flexibility}
+\hustsection[alias=Options]{Customization \& Flexibility}
 
 \subsection{Theme Options Reference}
 \begin{frame}{Theme Configuration Options}{Customizable cleanly via \texttt{\textbackslash usetheme} or \texttt{\textbackslash hustsetup}}
