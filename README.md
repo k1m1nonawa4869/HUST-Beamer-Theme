@@ -441,21 +441,34 @@ Theme hỗ trợ tích hợp sâu giữa trích dẫn học thuật **BibLaTeX /
      - Tự động căn lề thụt vào bên phải logo chân trang (`footerlogo=mark/hust/full`), không bao giờ bị đè lên logo hay số trang bên phải.
      - Tự động tái sử dụng chỉ số trích dẫn nếu cùng một tài liệu được trích dẫn nhiều lần trên cùng một slide.
 
-### 6.7. Bố Cục Chèn Hình Ảnh & Bọc Văn Bản (`wrapfig` trên Beamer)
+### 6.7. Bố Cục Chèn Hình Ảnh & Bọc Văn Bản (`wrapstuff` & `wrapfig2`)
 
-Gói `wrapfig` được tích hợp sẵn trong `hust-setup.tex`, cho phép bọc văn bản xung quanh logo hoặc hình ảnh với số dòng cố định trên slide:
+Gói **`wrapstuff`** và **`wrapfig2`** (hai gói hiện đại thay thế hoàn toàn `wrapfig` cũ) được tích hợp sẵn trong `source/hust-setup.tex`:
 
-```latex
-\begin{wrapfigure}[6]{r}{0.16\textwidth}
-  \vspace{-1.2em}
-  \centering
-  \includegraphics[width=0.13\textwidth]{assets/hust-shield.png}
-\end{wrapfigure}
-Đoạn văn bản thuyết minh bọc xung quanh hình ảnh...
-```
-- Tùy chọn `[6]`: Quy định chính xác số dòng văn bản bọc quanh hình (ví dụ 6 dòng) trước khi trở về toàn độ rộng lề.
-- `r` / `l`: Canh phải (`r`) hoặc canh trái (`l`).
-- Khuyến nghị thu nhỏ khoảng cách đỉnh bằng `\vspace{-1.2em}` để hình ngang hàng với dòng văn bản đầu tiên.
+1. **Dùng `wrapstuff` (khuyên dùng cho tính năng nâng cao, minh họa trong `test_deck.tex`)**:
+   Hỗ trợ nhiều tham số key-value hiện đại mà `wrapfig` không có như `top=<n>` (bỏ qua $n$ dòng đầu nguyên chiều rộng), `lines=<m>` (khóa cứng đúng $m$ dòng bọc quanh hình), `l`/`r`/`c` (trái/phải/giữa), `leftsep`/`hsep`/`vsep`, và `\wrapstuffclear`:
+   ```latex
+   \begin{wrapstuff}[r, top=2, lines=6, leftsep=1.2em, abovesep=0.35em, belowsep=0.35em]
+     \includegraphics[width=0.095\textwidth]{assets/hust-shield.png}
+   \end{wrapstuff}
+   Đoạn văn bản: 2 dòng đầu giữ nguyên độ rộng đầy đủ, 6 dòng tiếp theo bọc quanh hình bên phải, sau đó tự động trả về toàn độ rộng...\wrapstuffclear
+   ```
+   - `top=2`: Chừa 2 dòng đầu toàn chiều rộng trước khi hình bắt đầu.
+   - `lines=6`: Quy định số dòng văn bản bọc quanh hình (6 dòng).
+   - `\wrapstuffclear`: Xóa trạng thái bọc ở cuối đoạn/slide để không ảnh hưởng nội dung kế tiếp.
+
+2. **Dùng `wrapfig2` (tương thích ngược nâng cao từ `wrapfig`, minh họa trong `test_variants.tex`)**:
+   Cung cấp `wrapfigure`, `wraptable` và hộp văn bản bo khung `wraptext`, bổ sung hỗ trợ tự đo chiều rộng `{0pt}` và hiệu chỉnh số dòng bằng dấu `*`:
+   ```latex
+   \begin{wrapfigure}[7]{r}{0.17\textwidth}
+     \vspace{-1.2em}
+     \centering
+     \includegraphics[width=0.135\textwidth]{assets/hust-shield.png}
+   \end{wrapfigure}
+   Đoạn văn bản thuyết minh bọc xung quanh hình ảnh...
+   ```
+   - `[7]`: Quy định số dòng bọc quanh hình; `r` / `l`: canh phải / trái.
+   - Khuyến nghị đặt `\vspace{-1.2em}` để đỉnh hình ngang hàng với dòng văn bản đầu tiên.
 
 ### 6.8. Danh Mục Toàn Bộ Tài Liệu Cuối Bài & Tự Động Ẩn Progress Bar
 

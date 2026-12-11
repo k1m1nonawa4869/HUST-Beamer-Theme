@@ -5,7 +5,14 @@
 %% ==============================================================================
 
 %% ------------------------------------------------------------- 1. Layout & Tables
-\RequirePackage{wrapfig}
+\makeatletter
+\edef\hust@orig@fboxrule{\the\fboxrule}
+\edef\hust@orig@fboxsep{\the\fboxsep}
+\RequirePackage{wrapfig2}
+\setlength{\fboxrule}{\hust@orig@fboxrule}
+\setlength{\fboxsep}{\hust@orig@fboxsep}
+\makeatother
+\RequirePackage{wrapstuff}
 \RequirePackage{booktabs}
 \RequirePackage{tabularx}
 \RequirePackage{multirow, multicol}

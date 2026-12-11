@@ -323,16 +323,14 @@ double clip_box(double x, double r) {
 
 %% ------------------------------------------------------------- Section 3: Biber / BibLaTeX Citations
 \section{Trích dẫn \& tài liệu tham khảo}
-\subsection{Bố cục wrapfig \& trích dẫn}
-\begin{frame}{Trích dẫn tài liệu với bố cục wrapfig}{Bọc văn bản xung quanh logo với số dòng quy định}
-  \begin{wrapfigure}[8]{r}{0.16\textwidth}
-    \vspace{-1.2em}
-    \centering
-    \includegraphics[width=0.13\textwidth]{assets/hust-shield.png}
-  \end{wrapfigure}
-  Nghiên cứu về phương pháp tối ưu hóa đa mục tiêu được đề xuất bởi Bello-Cruz và cộng sự\cite{bellocruz2025} nhằm giải quyết bài toán tìm điểm hữu hiệu trong không gian Hilbert. Mẫu trình chiếu Beamer được phát triển tại \note{ĐHBK Hà Nội}{Trường đại học kỹ thuật hàng đầu Việt Nam, thành lập 1956}\cite{hust2026} với hệ thống nhận diện đồng bộ.
+\subsection{Bố cục wrapstuff \& trích dẫn}
+\begin{frame}{Trích dẫn tài liệu với bố cục wrapstuff}{Tính năng mới so với \texttt{wrapfig}: bỏ qua $n$ dòng đầu (\texttt{top}) và khóa số dòng (\texttt{lines})}
+  \begin{wrapstuff}[r, top=2, lines=6, leftsep=1.2em, abovesep=0.35em, belowsep=0.35em]
+    \includegraphics[width=0.095\textwidth]{assets/hust-shield.png}
+  \end{wrapstuff}
+  Nghiên cứu về phương pháp tối ưu hóa đa mục tiêu được đề xuất bởi Bello-Cruz và cộng sự\cite{bellocruz2025} nhằm giải quyết bài toán tìm điểm hữu hiệu trong không gian Hilbert. Khác với gói \texttt{wrapfig} cũ chỉ có thể đặt hình ngay từ dòng đầu tiên, gói \texttt{wrapstuff} hiện đại cho phép chừa trống toàn bộ bề rộng cho \texttt{top=2} dòng mở đầu trước khi bắt đầu thu hẹp lề phải để ôm trọn biểu trưng nhận diện thương hiệu.
 
-  Hình ảnh huy hiệu compa và ngôi sao ở bên phải được bao bọc bởi chính xác 6 dòng văn bản nhờ gói \texttt{wrapfig}, đảm bảo sự hài hòa về mặt thị giác trên khung hình thuyết trình.
+  Mẫu trình chiếu Beamer này được phát triển tại \note{ĐHBK Hà Nội}{Trường đại học kỹ thuật hàng đầu Việt Nam, thành lập 1956}\cite{hust2026} với hệ thống nhận diện đồng bộ và hỗ trợ căn chỉnh tọa độ linh hoạt. Nhờ tham số \texttt{lines=6}, vùng bọc bên phải được khóa chính xác theo đúng 6 dòng văn bản quanh huy hiệu compa và ngôi sao, sau đó đoạn kết tiếp tục trải đều toàn bộ chiều rộng khung hình một cách cân đối mà không làm xô lệch bố cục tổng thể.\wrapstuffclear
 \end{frame}
 
 \subsection{Phương pháp tối ưu hóa đa mục tiêu}
