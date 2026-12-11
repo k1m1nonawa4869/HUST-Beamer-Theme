@@ -1,5 +1,10 @@
 \documentclass[aspectratio=43,10pt]{beamer}
 
+%% Make LaTeX find theme .sty and setup files inside source/ even without latexmk
+\makeatletter
+\def\input@path{{source/}}
+\makeatother
+
 %% Use the official HUST theme
 %% Options:
 %%   color       = blue | red
