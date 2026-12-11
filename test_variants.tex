@@ -45,6 +45,8 @@
 %% Enable minted (first pass caches _minted/; subsequent passes auto-use [frozencache] -> ~4s faster)
 \def\hustmintedmode{auto}
 \input{hust-setup}
+\usepackage{tikz-3dplot}
+\usepackage[siunitx, RPvoltages]{circuitikz}
 
 \usepackage[backend=biber,style=numeric,sorting=none,maxcitenames=2,mincitenames=1]{biblatex}
 \addbibresource{refs.bib}
@@ -253,6 +255,58 @@
       \end{tikzpicture}
       \vskip 2pt
       \hustcaption[Figure][1]{Analytic domain $C$}\label{fig:cauchy}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{TikZ Scientific Graphics: 2D, 3D \& Circuits}{Native vector plots with \texttt{tikz}, \texttt{tikz-3dplot}, and \texttt{circuitikz}}
+  \scriptsize
+  \begin{columns}[b]
+    \begin{column}{0.32\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=0.82, >=Stealth]
+        \fill[hustmain!15] (0,0) -- plot[domain=0:3.0, samples=60] (\x, {1.15*exp(-0.42*\x)*cos(deg(2.6*\x))}) -- (3.0,0) -- cycle;
+        \draw[->, HUSTGray] (-0.2,0) -- (3.3,0) node[right, font=\tiny] {$t$};
+        \draw[->, HUSTGray] (0,-0.9) -- (0,1.45) node[above, font=\tiny] {$y(t)$};
+        \draw[thick, hustmain] plot[domain=0:3.0, samples=60] (\x, {1.15*exp(-0.42*\x)*cos(deg(2.6*\x))});
+        \fill[hustaccent] (0,1.15) circle (1.8pt);
+        \fill[hustaccent] (2.42,0.42) circle (1.5pt);
+      \end{tikzpicture}
+      \vskip 2pt
+      \hustcaption[Figure][2]{2D damped wave (\texttt{tikz})}
+    \end{column}
+
+    \begin{column}{0.32\textwidth}
+      \centering
+      \tdplotsetmaincoords{68}{115}
+      \begin{tikzpicture}[scale=0.92, tdplot_main_coords, >=Stealth]
+        \draw[->, HUSTGray] (0,0,0) -- (2.1,0,0) node[anchor=north east, font=\tiny] {$x$};
+        \draw[->, HUSTGray] (0,0,0) -- (0,2.1,0) node[anchor=north west, font=\tiny] {$y$};
+        \draw[->, HUSTGray] (0,0,0) -- (0,0,1.9) node[anchor=south, font=\tiny] {$z$};
+        \tdplotsetcoord{P}{1.75}{50}{42}
+        \draw[very thick, ->, hustmain] (0,0,0) -- (P) node[above right, font=\scriptsize] {$\bm{r}$};
+        \draw[dashed, hustmain!70] (0,0,0) -- (Pxy) -- (P);
+        \tdplotdrawarc[->, thick, hustorange]{(0,0,0)}{0.55}{0}{42}{anchor=north west, font=\tiny}{$\phi$}
+        \tdplotsetthetaplanecoords{42}
+        \tdplotdrawarc[tdplot_rotated_coords, ->, thick, hustalert]{(0,0,0)}{0.72}{0}{50}{anchor=south west, font=\tiny}{$\theta$}
+      \end{tikzpicture}
+      \vskip 2pt
+      \hustcaption[Figure][3]{3D vector (\texttt{tikz-3dplot})}
+    \end{column}
+
+    \begin{column}{0.32\textwidth}
+      \centering
+      \begin{circuitikz}[scale=0.58, transform shape]
+        \draw (0,0)
+          to[sV, l=$v_s$] (0,2.6)
+          to[R=$R$, f>^=$i(t)$, color=hustmain] (2.5,2.6)
+          to[L=$L$] (4.6,2.6)
+          to[C=$C$, color=hustalert] (4.6,0)
+          -- (0,0);
+        \draw (0,0) node[ground]{};
+      \end{circuitikz}
+      \vskip 4pt
+      \hustcaption[Figure][4]{RLC filter (\texttt{circuitikz})}
     \end{column}
   \end{columns}
 \end{frame}

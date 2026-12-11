@@ -683,10 +683,12 @@ Mẫu hộp tùy biến cao cấp được kế thừa từ giáo trình giải 
 
 ### 6.15. Toán Học Chuyên Sâu, Vi Phân, Tích Phân Đường Kín & TikZ
 
-`hust-setup.tex` tích hợp đầy đủ hệ thống ký hiệu toán học nâng cao:
+`source/hust-setup.tex` tích hợp đầy đủ hệ thống ký hiệu toán học và vật lý nâng cao:
 - **Ký hiệu vector & ma trận**: `\bm{w} \in \mathbb{C}^n` (tự động tương thích cả `unicode-math` lẫn `bm`), `\vv{AB}`, `\vs{v}`.
-- **Đạo hàm khoa học (`derivative`)**: Đạo hàm thường `\odv{f}{z}`, đạo hàm riêng `\pdv{u}{x} = \pdv{v}{y}`.
-- **Tích phân đường cong kín & mặt kín**: Tích phân Cauchy ngược chiều kim đồng hồ `\ointctrclockwise_{C} \frac{f(z)}{z - z_0}\,\mathrm{d}z = 2\pi i f(z_0)`, tích phân mặt kín `\oiint_{\mathcal{S}} \bm{F}\cdot\mathrm{d}\bm{S}`.
+- **Đạo hàm khoa học (`derivative`)**: Đạo hàm thường `\odv{f}{z}`, đạo hàm riêng `\pdv{u}{x} = \pdv{v}{y}`, đạo hàm vật chất `\mdv{\bm{u}}{t}`, đạo hàm biến phân `\fdv{S[q]}{q(t)}`.
+- **Mũi tên mở rộng 2 tầng (`extarrows`)**: Hỗ trợ chú thích trên/dưới mũi tên tự động co giãn như `\xlongrightarrow[\text{giới hạn}]{\Delta t \to 0}`, `\xLongleftrightarrow[\text{Euler--Lagrange}]{\delta S = 0}`, `\xlongequal{\text{SI}}`.
+- **Tích phân đường/mặt kín & giá trị chính (`esint`)**: Tích phân Cauchy `\ointctrclockwise_{C} \frac{f(z)}{z - z_0}\,\mathrm{d}z = 2\pi i f(z_0)`, tích phân mặt kín `\oiint_{\partial V} \bm{E}\cdot\mathrm{d}\bm{S}`, tích phân gạch ngang `\fint`, `\iiint_V` (minh họa đầy đủ trong `test_deck.tex`).
+- **Đồ họa khoa học TikZ 2D, 3D & Mạch điện**: `source/hust-setup.tex` nạp sẵn TikZ (`calc`, `decorations.markings`, `arrows.meta`); với các slide chuyên đề 3D/mạch điện như trong `test_variants.tex`, có thể nạp thêm `\usepackage{tikz-3dplot}` và `\usepackage[siunitx, RPvoltages]{circuitikz}` ở preamble để tối ưu thời gian biên dịch cho các bài thuyết trình thông thường.
 - **Dấu ngoặc co giãn thông minh (Paired Delimiters)**:
   - Chuẩn: `\norm{z}` hoặc `\norm*{z}`
   - Trị tuyệt đối: `\abs{z}`

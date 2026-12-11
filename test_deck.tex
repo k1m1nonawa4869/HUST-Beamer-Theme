@@ -253,6 +253,47 @@
   \end{columns}
 \end{frame}
 
+\begin{frame}{Phương trình Toán -- Vật lý nâng cao}{Minh họa \texttt{derivative}, \texttt{extarrows}, \texttt{esint} và \texttt{siunitx} chuẩn SI}
+  \footnotesize
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \textbf{1. Đạo hàm \& biến phân (\texttt{derivative}):}
+      \begin{align*}
+        \mdv{\bm{u}}{t} &= \pdv{\bm{u}}{t} + (\bm{u}\cdot\nabla)\bm{u}, \qquad
+        \pdv[order=2]{u}{t} = c^2 \pdv[order=2]{u}{x} \\
+        \fdv{S[q]}{q(t)} &= \pdv{L}{q} - \odv{}{t}\!\left(\pdv{L}{\dot{q}}\right) = 0, \qquad
+        \odv{f}{x}_{x=0}
+      \end{align*}
+      \vskip 0.3em
+      \textbf{2. Mũi tên mở rộng hai tầng (\texttt{extarrows}):}
+      \[
+        A \xlongrightarrow[\text{giới hạn}]{\Delta t \to 0} B
+        \xLongleftrightarrow[\text{Euler--Lagrange}]{\delta S = 0} C
+      \]
+      \[
+        g_0 \xlongequal{\text{chuẩn SI}} \qty{9.81}{\meter\per\second\squared}
+      \]
+    \end{column}
+
+    \begin{column}{0.49\textwidth}
+      \textbf{3. Tích phân đường/mặt kín (\texttt{esint}):}
+      \begin{align*}
+        \oiint_{\partial V} \bm{E}\cdot\mathrm{d}\bm{S} &= \frac{Q}{\varepsilon_0}, \quad
+        \ointctrclockwise_{\partial\Sigma} \bm{B}\cdot\mathrm{d}\bm{\ell} = \mu_0 I + \mu_0\varepsilon_0\odv{\Phi_E}{t} \\
+        \fint_{-\infty}^{+\infty}\frac{\sin x}{x}\,\mathrm{d}x &= \pi, \quad
+        \iiint_{V}(\nabla\cdot\bm{F})\,\mathrm{d}V = \oiint_{\partial V}\bm{F}\cdot\mathrm{d}\bm{S}
+      \end{align*}
+      \vskip 0.3em
+      \textbf{4. Hằng số vật lý chuẩn hóa (\texttt{siunitx}):}
+      \begin{itemize}\setlength{\itemsep}{2pt}
+        \item Vận tốc ánh sáng: $c = \qty{2.998e8}{\meter\per\second}$
+        \item Hằng số điện môi: $\varepsilon_0 = \qty{8.854e-12}{\farad\per\meter}$
+        \item Hằng số Planck: $h = \qty{6.626e-34}{\joule\second}$
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
 \subsection{Bảng dữ liệu nâng cao}
 \begin{frame}{Bảng dữ liệu nâng cao với booktabs và tabularx}{Tự động dãn độ rộng cột, gộp ô hàng ngang và hàng dọc}
   \small
