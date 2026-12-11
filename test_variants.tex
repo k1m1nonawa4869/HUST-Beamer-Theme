@@ -1,10 +1,5 @@
 \documentclass[aspectratio=43,10pt]{beamer}
 
-%% Make LaTeX find theme .sty and setup files inside source/ even without latexmk
-\makeatletter
-\def\input@path{{source/}}
-\makeatother
-
 %% Use the official HUST theme
 %% Options:
 %%   color       = blue | red
@@ -21,7 +16,7 @@
 %%   footer      = <custom footer text>
 %%   footerleft  = <custom left text>
 %%   logolayout  = 1 | 2 | 3 | 4a | 4b
-\usetheme[
+\usepackage[
   color=red,
   font=cm,
   titlefont=avantgarde,
@@ -39,12 +34,12 @@
   headerright=pagenumber,
   framebg=on,
   footermeta=on
-]{HUST}
+]{source/beamerthemeHUST}
 
 %% ------------------------------------------------------------- Modular Academic & UX Setup
 %% Enable minted (first pass caches _minted/; subsequent passes auto-use [frozencache] -> ~4s faster)
 \def\hustmintedmode{auto}
-\input{hust-setup}
+\input{source/hust-setup}
 \usepackage{tikz-3dplot}
 \usepackage[siunitx, RPvoltages]{circuitikz}
 
@@ -168,7 +163,7 @@
   \end{exampleblock}
 \end{frame}
 
-\subsection{Definition Environments \& Footnote Notes}
+\subsection{Definitions \& Footnote Notes}
 \begin{frame}{Definition Environments and Footnote Annotations}{Unified brand styling with interactive hyperlinked annotations}
   \begin{definition}[Binary Operation]
     Let $X \neq \varnothing$. A \note{binary operation}{A map $X^2 \to X$ assigning each ordered pair $(x,y)$ to a unique element $x * y \in X$.} on $X$, denoted by $*$, combines any two elements $(x, y) \in X^2$ into an element $x * y \in X$. Equivalently, $*$ is a mapping:
@@ -182,7 +177,7 @@
   \end{exampleblock}
 \end{frame}
 
-\subsection{Standard Beamer Mathematical Theorems}
+\subsection{Beamer Mathematical Theorems}
 \begin{frame}{Standard Beamer Theorem Environments}{Numbered theorems, lemmas, examples, and formal proofs}
   \begin{columns}[T]
     \begin{column}{0.48\textwidth}
@@ -335,7 +330,7 @@
   \hustcaption[Table][2.5]{Experimental algorithm performance comparison}\label{tab:exp}
 \end{frame}
 
-\subsection{Algorithms \& Syntax-Highlighted Code}
+\subsection{Algorithms \& Code}
 \begin{frame}[fragile]{Presenting Multi-Objective Optimization Algorithms with algorithm2e, listings, and minted in Technical Slides}{Pseudocode blocks alongside Python and syntax-highlighted C++ implementations}
   \begin{columns}[T]
     \begin{column}{0.49\textwidth}

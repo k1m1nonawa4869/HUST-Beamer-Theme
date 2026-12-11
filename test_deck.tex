@@ -1,10 +1,5 @@
 \documentclass[aspectratio=169,10pt]{beamer}
 
-%% Make LaTeX find theme .sty and setup files inside source/ even without latexmk
-\makeatletter
-\def\input@path{{source/}}
-\makeatother
-
 %% Use the official HUST theme
 %% Options:
 %%   color       = blue | red
@@ -20,7 +15,7 @@
 %%   footer      = <custom footer text>
 %%   footerleft  = <custom left text>
 %%   logolayout  = 1 | 2 | 3 | 4a | 4b
-\usetheme[
+\usepackage[
   color=blue,
   font=lato,
   titlefont=avantgarde,
@@ -41,12 +36,12 @@
   headerlogo=fami-shield.png,
   framebg=on,
   footermeta=on
-]{HUST}
+]{source/beamerthemeHUST}
 
 %% ------------------------------------------------------------- Modular Academic & UX Setup
 %% Enable minted (first pass caches _minted/; subsequent passes auto-use [frozencache] -> ~4s faster)
 \def\hustmintedmode{auto}
-\input{hust-setup}
+\input{source/hust-setup}
 
 \usepackage[backend=biber,style=numeric,sorting=none,maxcitenames=2,mincitenames=1]{biblatex}
 \addbibresource{refs.bib}

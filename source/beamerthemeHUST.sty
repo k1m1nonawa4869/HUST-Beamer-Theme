@@ -16,13 +16,16 @@
 %%
 %% Aspect ratio and base font size are *class* options of beamer and are picked
 %% up automatically:  \documentclass[aspectratio=169,10pt]{beamer}
-\ProvidesPackage{beamerthemeHUST}[2026/10/26 HUST Beamer theme]
-\RequirePackage{hust-core}
-\ProcessPgfPackageOptions{/hust}   % reads \usetheme[...]{HUST}
-\useinnertheme{HUST}
-\useoutertheme{HUST}
-\usecolortheme{HUST}
-\usefonttheme{HUST}
+\providecommand{\@currpath}{}
+\ProvidesPackage{\@currpath\@currname}[2026/10/26 HUST Beamer theme]
+\def\hust@pkg@dir{}
+\IfFileExists{source/hust-core.sty}{\def\hust@pkg@dir{source/}}{}
+\RequirePackage{\hust@pkg@dir hust-core}
+\ProcessPgfPackageOptions{/hust}   % reads \usepackage[...]{source/beamerthemeHUST} or \usetheme[...]{HUST}
+\RequirePackage{\hust@pkg@dir beamerinnerthemeHUST}
+\RequirePackage{\hust@pkg@dir beamerouterthemeHUST}
+\RequirePackage{\hust@pkg@dir beamercolorthemeHUST}
+\RequirePackage{\hust@pkg@dir beamerfontthemeHUST}
 
 %% ------------------------------------------------------------- BibLaTeX & Citations
 %% Automatically configure citations to display in the footer slot matching Image 3:

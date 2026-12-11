@@ -87,13 +87,8 @@ Tạo một file trình chiếu mới (ví dụ `presentation.tex`):
 
 ```latex
 \documentclass[aspectratio=169,10pt]{beamer}
-%% Trỏ đường dẫn tìm gói trong source/ (tùy chọn nếu biên dịch trực tiếp không qua latexmk)
-\makeatletter
-\def\input@path{{source/}}
-\makeatother
-
-%% Nạp theme HUST với các tùy chọn
-\usetheme[
+%% Nạp theme HUST trực tiếp từ source/ (tránh MiKTeX nhận nhầm gói hust-beamer trên CTAN)
+\usepackage[
   color=blue,              % blue | red
   font=lato,               % lato | cm | times | arial
   titlefont=avantgarde,    % avantgarde (mặc định theo sổ tay) | same
@@ -111,10 +106,10 @@ Tạo một file trình chiếu mới (ví dụ `presentation.tex`):
   logolayout=2,            % 1 | 2 | 3 | 4a | 4b
   dateaddress=on,          % on | off (kèm địa danh trước ngày tháng)
   address={Hà Nội}
-]{HUST}
+]{source/beamerthemeHUST}
 
 %% Nạp cấu hình mở rộng học thuật, toán học, bảng biểu & hộp ghi chú
-\input{hust-setup}
+\input{source/hust-setup}
 
 \usepackage[backend=biber,style=numeric,sorting=none,maxcitenames=2,mincitenames=1]{biblatex}
 \addbibresource{refs.bib}
@@ -775,13 +770,12 @@ Theme cung cấp giải pháp chú thích và tham chiếu chéo toàn diện, �
 
 ### 6.18. Module Cấu Hình Mở Rộng `source/hust-setup.tex`
 
-Toàn bộ các gói thư viện mở rộng, định nghĩa hộp, danh sách, toán học và tham chiếu chéo được đóng gói độc lập trong file **`source/hust-setup.tex`**. File `.latexmkrc` ở thư mục gốc đã tự động thêm `./source//` vào `TEXINPUTS` (tương thích `latexmk` và Overleaf); nếu biên dịch trực tiếp bằng `lualatex`, chỉ cần khai báo `\def\input@path{{source/}}`. Nhờ đó:
+Toàn bộ các gói thư viện mở rộng, định nghĩa hộp, danh sách, toán học và tham chiếu chéo được đóng gói độc lập trong file **`source/hust-setup.tex`**. Dùng `\usepackage[...]{source/beamerthemeHUST}` và `\input{source/hust-setup}` giúp LaTeX/MiKTeX đọc trực tiếp file cục bộ mà không hỏi cài gói `hust-beamer` trùng tên trên CTAN (vẫn hỗ trợ `\usetheme[...]{HUST}` khi chạy qua `latexmk`/Overleaf nhờ `.latexmkrc` tự thêm `./source//` vào `TEXINPUTS`). Nhờ đó:
 - File trình chiếu chính (`presentation.tex`) luôn sạch sẽ và tinh gọn tối đa:
   ```latex
   \documentclass[aspectratio=169,10pt]{beamer}
-  \makeatletter\def\input@path{{source/}}\makeatother
-  \usetheme[color=blue, font=lato]{HUST}
-  \input{hust-setup}
+  \usepackage[color=blue, font=lato]{source/beamerthemeHUST}
+  \input{source/hust-setup}
   \begin{document}
     ...
   \end{document}
