@@ -21,23 +21,24 @@ Bộ giao diện trình chiếu **LaTeX Beamer** chuẩn hóa theo **Sổ tay nh
 
 ## 2. Cấu Trúc Gói Theme
 
-Thư mục `hust-beamer/` được module hóa chuyên nghiệp theo chuẩn Beamer:
+Thư mục dự án được tổ chức gọn gàng: toàn bộ các file `.sty` và `hust-setup.tex` nằm trong `source/`, chỉ giữ các file `.tex`/`.pdf` mẫu, tài nguyên và `.latexmkrc` ở thư mục gốc:
 
 ```text
-hust-beamer/
-├── beamerthemeHUST.sty        # Gói theme chính (điều phối tất cả các subtheme)
-├── hust-core.sty              # Lõi: Tùy chọn pgfkeys, màu thương hiệu, tỉ lệ & tọa độ vector
-├── beamercolorthemeHUST.sty   # Subtheme màu sắc (structure, frametitle, blocks, footer...)
-├── beamerfontthemeHUST.sty    # Subtheme phông chữ (Lato, Times, Arial, Adventor...)
-├── beamerinnerthemeHUST.sty   # Subtheme thành phần bên trong (title page, panel, blocks, lists)
-├── beamerouterthemeHUST.sty   # Subtheme khung ngoài (headline, frametitle, footer, dark frames)
-├── hust-setup.tex             # Cấu hình mở rộng học thuật: bảng biểu, gói toán, mã code, danh sách, tcolorbox
-├── assets/                    # Thư mục tài nguyên đồ họa tối ưu (lossless RGB PNG cho ảnh nền)
-├── .latexmkrc                 # Cấu hình biên dịch tự động LuaLaTeX + Biber (latexmk)
-├── test_deck.tex              # File mẫu trình chiếu 16:9 Blue tiếng Việt (lang=vi, font=lato, progressbar=on, logo FaMI)
-├── test_variants.tex          # File mẫu trình chiếu 4:3 Red tiếng Anh (lang=en, font=cm, progressbar=on, headerright=pagenumber)
-├── refs.bib                   # File cơ sở dữ liệu thư mục trích dẫn (Biber / BibLaTeX)
-└── README.md                  # Tài liệu hướng dẫn sử dụng chi tiết
+HUST-Beamer-Theme/
+├── source/                        # Toàn bộ mã nguồn theme & cấu hình mở rộng
+│   ├── beamerthemeHUST.sty        # Gói theme chính (điều phối tất cả các subtheme)
+│   ├── hust-core.sty              # Lõi: Tùy chọn pgfkeys, màu thương hiệu, tỉ lệ & tọa độ vector
+│   ├── beamercolorthemeHUST.sty   # Subtheme màu sắc (structure, frametitle, blocks, footer...)
+│   ├── beamerfontthemeHUST.sty    # Subtheme phông chữ (Lato, Times, Arial, Adventor...)
+│   ├── beamerinnerthemeHUST.sty   # Subtheme thành phần bên trong (title page, panel, blocks, lists)
+│   ├── beamerouterthemeHUST.sty   # Subtheme khung ngoài (headline, frametitle, footer, dark frames)
+│   └── hust-setup.tex             # Cấu hình mở rộng học thuật: bảng biểu, gói toán, mã code, danh sách, tcolorbox
+├── assets/                        # Thư mục tài nguyên đồ họa tối ưu (lossless RGB PNG cho ảnh nền)
+├── .latexmkrc                     # Cấu hình biên dịch tự động LuaLaTeX + Biber (tự thêm ./source// vào TEXINPUTS)
+├── test_deck.tex                  # File mẫu trình chiếu 16:9 Blue tiếng Việt (lang=vi, font=lato, progressbar=on, logo FaMI)
+├── test_variants.tex              # File mẫu trình chiếu 4:3 Red tiếng Anh (lang=en, font=cm, progressbar=on, headerright=pagenumber)
+├── refs.bib                       # File cơ sở dữ liệu thư mục trích dẫn (Biber / BibLaTeX)
+└── README.md                      # Tài liệu hướng dẫn sử dụng chi tiết
 ```
 
 ---
@@ -64,6 +65,11 @@ Tạo một file trình chiếu mới (ví dụ `presentation.tex`):
 
 ```latex
 \documentclass[aspectratio=169,10pt]{beamer}
+%% Trỏ đường dẫn tìm gói trong source/ (tùy chọn nếu biên dịch trực tiếp không qua latexmk)
+\makeatletter
+\def\input@path{{source/}}
+\makeatother
+
 %% Nạp theme HUST với các tùy chọn
 \usetheme[
   color=blue,              % blue | red
@@ -734,12 +740,13 @@ Theme cung cấp giải pháp chú thích và tham chiếu chéo toàn diện, �
      - Hỗ trợ gán nhãn và tham chiếu chéo qua `\hustcaption[Listing][...]{...}\label{lst:cpp}` và `\cref{lst:cpp}`.
      - **Chế độ kích hoạt linh hoạt (`\hustmintedmode`)**: Mặc định `off` (không nạp `minted`, không cần Python hay `-shell-escape`). Khai báo `\def\hustmintedmode{auto}` (hoặc `\def\hustuseminted{}`) trước `\input{hust-setup}` để tự động cache `_minted/` ở lượt đầu (`-shell-escape`) và tự chuyển sang `[frozencache]` ở mọi lượt sau theo từng `\jobname`, hoặc dùng `frozen` / `live` trực tiếp. Có thể tắt thêm các gói phụ trợ qua `\def\hustnomathextra{}` và `\def\hustnocode{}`.
 
-### 6.18. Module Cấu Hình Mở Rộng `hust-setup.tex`
+### 6.18. Module Cấu Hình Mở Rộng `source/hust-setup.tex`
 
-Toàn bộ các gói thư viện mở rộng, định nghĩa hộp, danh sách, toán học và tham chiếu chéo được đóng gói độc lập trong file **`hust-setup.tex`**. Nhờ đó:
+Toàn bộ các gói thư viện mở rộng, định nghĩa hộp, danh sách, toán học và tham chiếu chéo được đóng gói độc lập trong file **`source/hust-setup.tex`**. File `.latexmkrc` ở thư mục gốc đã tự động thêm `./source//` vào `TEXINPUTS` (tương thích `latexmk` và Overleaf); nếu biên dịch trực tiếp bằng `lualatex`, chỉ cần khai báo `\def\input@path{{source/}}`. Nhờ đó:
 - File trình chiếu chính (`presentation.tex`) luôn sạch sẽ và tinh gọn tối đa:
   ```latex
   \documentclass[aspectratio=169,10pt]{beamer}
+  \makeatletter\def\input@path{{source/}}\makeatother
   \usetheme[color=blue, font=lato]{HUST}
   \input{hust-setup}
   \begin{document}

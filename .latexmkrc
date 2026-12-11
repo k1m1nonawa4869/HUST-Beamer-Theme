@@ -1,4 +1,5 @@
 # HUST Beamer Theme - latexmk configuration (LuaLaTeX + Biber)
+ensure_path( 'TEXINPUTS', './source//' );
 $pdf_mode = 4;
 $lualatex = 'lualatex -interaction=nonstopmode -synctex=1 %O %S';
 # If using minted in auto mode before _minted/ is cached, pass -shell-escape:
