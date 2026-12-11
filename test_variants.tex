@@ -327,16 +327,16 @@ double clip(double x, double r) {
 
 %% ------------------------------------------------------------- Section 3: Biber / BibLaTeX Citations
 \section[Citations]{Citations \& Bibliography}
-\subsection{wrapfig Text Wrapping}
-\begin{frame}{Citations with wrapfig Layout}{Precision text wrapping around brand emblems across 6 lines}
-  \begin{wrapfigure}[6]{r}{0.18\textwidth}
+\subsection{wrapfig2 Text Wrapping}
+\begin{frame}{Citations with wrapfig2 Layout}{Modern successor to \texttt{wrapfig} with auto-width, line correction, and \texttt{wraptext}}
+  \begin{wrapfigure}[7]{r}{0.17\textwidth}
     \vspace{-1.2em}
     \centering
-    \includegraphics[width=0.15\textwidth]{assets/hust-shield.png}
+    \includegraphics[width=0.135\textwidth]{assets/hust-shield.png}
   \end{wrapfigure}
   Research on multi-objective projected gradient methods was introduced by Bello-Cruz et al.\cite{bellocruz2025} to locate efficient points in Hilbert spaces. This Beamer theme is developed at \note{HUST}{Hanoi University of Science and Technology, founded in 1956}\cite{hust2026} with consistent brand typography.
 
-  The compass-and-star shield on the right is wrapped cleanly across 6 lines via \texttt{wrapfig}, maintaining balanced visual rhythm on standard 4:3 slides.
+  Here the compass-and-star shield on the right is wrapped cleanly across 7 lines using \texttt{wrapfig2}---the drop-in modern upgrade to legacy \texttt{wrapfig} that adds natural-width sizing (\texttt{\{0pt\}}), line-count correction (\texttt{*}), \texttt{wraptable}, and framed \texttt{wraptext} callouts.
 \end{frame}
 
 \subsection{Multi-Objective Formulation}
